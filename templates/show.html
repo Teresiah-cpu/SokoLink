@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Contacts</title>
+
+    {% load static %}
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}">
+
+    <!-- Bootstrap JS -->
+    <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 30px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: #e0e7ff;
+            line-height: 1.7;
+        }
+
+        .table-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            overflow-x: auto;
+        }
+
+        .table {
+            margin-bottom: 0;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background-color: #172554;
+            color: white;
+            padding: 16px;
+            white-space: nowrap;
+            border: none;
+        }
+
+        .table tbody td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f1f5ff;
+            transition: 0.2s;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 7px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-warning {
+            background-color: #f59e0b;
+            border: none;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #d97706;
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            border: none;
+        }
+
+        .btn-danger:hover {
+            background-color: #b91c1c;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #172554;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container main-container">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>All Contacts</h1>
+
+            <p>
+                Manage and view all messages submitted through your contact form.
+                You can review, edit or delete contact records below.
+            </p>
+        </div>
+
+        <!-- Contacts Table -->
+        <div class="table-container">
+
+            <h4 class="section-title">Contact Records</h4>
+
+            <table class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for contact in all %}
+
+                    <tr>
+                        <td>{{ contact.name }}</td>
+
+                        <td>{{ contact.email }}</td>
+
+                        <td>{{ contact.subject }}</td>
+
+                        <td>{{ contact.message }}</td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <a href="/edit/{{contact.id}}" class="btn btn-warning">
+                                    Edit
+                                </a>
+
+                                <a href="/delete/{{contact.id}}" class="btn btn-danger">
+                                    Delete
+                                </a>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            No contacts available yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
+']'[]
